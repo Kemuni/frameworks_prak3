@@ -73,12 +73,28 @@ export default function JWSTPage() {
   ]
 
   return (
-    <div className="container py-3">
-      <h2 className="mb-3 slide-in">JWST - Космический телескоп Джеймса Уэбба</h2>
+    <div className="container py-5">
+      {/* Page Header */}
+      <div className="page-header slide-in">
+        <h2 className="display-4 mb-2">
+          <span className="float me-3" style={{ fontSize: '3rem' }}>🔭</span>
+          Космический телескоп Джеймса Уэбба
+        </h2>
+        <p className="lead text-white-50">
+          Галерея изображений с самого мощного космического телескопа
+        </p>
+      </div>
 
-      <div className="card shadow-sm mb-3 fade-in">
-        <div className="card-body">
-          <h5 className="card-title mb-3">Фильтры галереи</h5>
+      {/* Filters Card */}
+      <div className="card hover-lift mb-4 fade-in">
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center mb-3">
+            <span className="me-3" style={{ fontSize: '2rem' }}>🎛️</span>
+            <div>
+              <h5 className="card-title mb-0">Фильтры галереи</h5>
+              <p className="text-white-50 small mb-0">Настройте параметры поиска</p>
+            </div>
+          </div>
           <div className="row g-2 mb-2">
             <div className="col-md-3">
               <select 
@@ -118,9 +134,19 @@ export default function JWSTPage() {
         </div>
       </div>
 
-      <div className="card shadow-sm fade-in">
-        <div className="card-body">
-          <h5 className="card-title mb-3">Галерея изображений</h5>
+      {/* Gallery Card */}
+      <div className="card hover-lift fade-in" style={{ animationDelay: '0.1s' }}>
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center justify-content-between mb-4">
+            <div className="d-flex align-items-center">
+              <span className="me-3" style={{ fontSize: '2rem' }}>🖼️</span>
+              <div>
+                <h5 className="card-title mb-0">Галерея изображений</h5>
+                <p className="text-white-50 small mb-0">Последние снимки JWST</p>
+              </div>
+            </div>
+            <span className="badge bg-primary px-3 py-2">{filteredItems.length} фото</span>
+          </div>
           
           <TableFilter 
             columns={columns}

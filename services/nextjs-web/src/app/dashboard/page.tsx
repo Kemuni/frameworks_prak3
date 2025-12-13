@@ -6,7 +6,6 @@ import Link from 'next/link'
 export default function DashboardPage() {
   const [issData, setIssData] = useState<any>(null)
   const [jwstCount, setJwstCount] = useState(0)
-  const [astroCount, setAstroCount] = useState(0)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -20,35 +19,9 @@ export default function DashboardPage() {
       .then(r => r.json())
       .then(data => setJwstCount(data.items?.length || 0))
       .catch(console.error)
-
-    fetch('/api/astro/events?lat=55.7558&lon=37.6176&days=7')
-      .then(r => r.json())
-      .then(data => {
-        const events = collectEvents(data)
-        setAstroCount(events.length)
-      })
-      .catch(console.error)
       .finally(() => setLoading(false))
   }, [])
 
-  const collectEvents = (data: any): any[] => {
-    const result: any[] = []
-    if (!data || !data.data || !data.data.table) return result
-    const { rows } = data.data.table
-    if (!rows) return result
-    for (const row of rows) {
-      if (row.cells) {
-        for (const cell of row.cells) {
-          if (cell.events) {
-            for (const evt of cell.events) {
-              result.push(evt)
-            }
-          }
-        }
-      }
-    }
-    return result
-  }
 
   if (loading) {
     return (
@@ -61,66 +34,95 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="container py-4">
-      <h1 className="mb-4 slide-in">🚀 Space Dashboard</h1>
-      
-      <div className="row g-4 mb-4">
-        <div className="col-md-4">
+    <div className="container py-5">
+      {/* Hero Section */}
+      <div className="text-center mb-5 slide-in">
+        <h1 className="display-3 fw-bold mb-3" style={{ 
+          textShadow: '0 0 30px rgba(99, 102, 241, 0.5)',
+          letterSpacing: '2px'
+        }}>
+          🚀 Space Dashboard
+        </h1>
+        <p className="lead text-white-50 mb-4">
+          Исследуйте космос в режиме реального времени
+        </p>
+      </div>
+
+      {/* Main Stats Cards */}
+      <div className="row g-4 mb-5">
+        <div className="col-md-6">
           <Link href="/iss" className="text-decoration-none">
-            <div className="card shadow-sm hover-lift h-100 fade-in">
-              <div className="card-body">
-                <h5 className="card-title text-primary">🛰️ МКС</h5>
-                <p className="card-text">Международная космическая станция</p>
+            <div className="card hover-lift h-100 fade-in gradient-card" style={{
+              background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(129, 140, 248, 0.1) 100%)'
+            }}>
+              <div className="card-body p-4">
+                <div className="d-flex align-items-center mb-3">
+                  <div className="me-3 float" style={{ fontSize: '3rem' }}>🛰️</div>
+                  <div>
+                    <h5 className="card-title text-primary mb-1 fw-bold">Международная космическая станция</h5>
+                    <p className="text-white-50 small mb-0">МКС в реальном времени</p>
+                  </div>
+                </div>
                 {issData && (
-                  <div className="mt-3">
-                    <div className="d-flex justify-content-between mb-2">
-                      <span className="text-muted">Скорость:</span>
-                      <strong>{issData.payload?.velocity?.toFixed(2)} км/ч</strong>
-                    </div>
-                    <div className="d-flex justify-content-between">
-                      <span className="text-muted">Высота:</span>
-                      <strong>{issData.payload?.altitude?.toFixed(2)} км</strong>
+                  <div className="mt-4">
+                    <div className="row g-3">
+                      <div className="col-6">
+                        <div className="stat-card text-center">
+                          <div className="small text-white-50 mb-1">Скорость</div>
+                          <div className="stat-number" style={{ fontSize: '1.5rem' }}>
+                            {issData.payload?.velocity?.toFixed(0)}
+                          </div>
+                          <div className="small text-white-50">км/ч</div>
+                        </div>
+                      </div>
+                      <div className="col-6">
+                        <div className="stat-card text-center">
+                          <div className="small text-white-50 mb-1">Высота</div>
+                          <div className="stat-number" style={{ fontSize: '1.5rem' }}>
+                            {issData.payload?.altitude?.toFixed(0)}
+                          </div>
+                          <div className="small text-white-50">км</div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
-                <div className="mt-3">
-                  <span className="badge bg-primary">Карта и графики →</span>
+                <div className="mt-4 d-flex justify-content-between align-items-center">
+                  <span className="badge bg-primary px-3 py-2">
+                    <i className="me-2">📍</i> Карта и графики
+                  </span>
+                  <span className="text-primary fw-bold">→</span>
                 </div>
               </div>
             </div>
           </Link>
         </div>
 
-        <div className="col-md-4">
+        <div className="col-md-6">
           <Link href="/jwst" className="text-decoration-none">
-            <div className="card shadow-sm hover-lift h-100 fade-in" style={{ animationDelay: '0.1s' }}>
-              <div className="card-body">
-                <h5 className="card-title text-success">🔭 JWST</h5>
-                <p className="card-text">Телескоп Джеймса Уэбба</p>
-                <div className="mt-3">
-                  <h2 className="display-4 text-success">{jwstCount}</h2>
-                  <p className="text-muted mb-0">последних изображений</p>
+            <div className="card hover-lift h-100 fade-in gradient-card" style={{ 
+              animationDelay: '0.1s',
+              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(52, 211, 153, 0.1) 100%)'
+            }}>
+              <div className="card-body p-4">
+                <div className="d-flex align-items-center mb-3">
+                  <div className="me-3 pulse" style={{ fontSize: '3rem' }}>🔭</div>
+                  <div>
+                    <h5 className="card-title text-success mb-1 fw-bold">Телескоп Джеймса Уэбба</h5>
+                    <p className="text-white-50 small mb-0">Галерея изображений</p>
+                  </div>
                 </div>
-                <div className="mt-3">
-                  <span className="badge bg-success">Галерея →</span>
+                <div className="text-center my-4 py-3">
+                  <div className="stat-number display-1 scale-in" style={{ animationDelay: '0.3s' }}>
+                    {jwstCount}
+                  </div>
+                  <p className="text-white-50 mt-2 mb-0">последних изображений</p>
                 </div>
-              </div>
-            </div>
-          </Link>
-        </div>
-
-        <div className="col-md-4">
-          <Link href="/astronomy" className="text-decoration-none">
-            <div className="card shadow-sm hover-lift h-100 fade-in" style={{ animationDelay: '0.2s' }}>
-              <div className="card-body">
-                <h5 className="card-title text-warning">🌙 Астрономия</h5>
-                <p className="card-text">Астрономические события</p>
-                <div className="mt-3">
-                  <h2 className="display-4 text-warning">{astroCount}</h2>
-                  <p className="text-muted mb-0">событий на неделю</p>
-                </div>
-                <div className="mt-3">
-                  <span className="badge bg-warning text-dark">События →</span>
+                <div className="mt-4 d-flex justify-content-between align-items-center">
+                  <span className="badge bg-success px-3 py-2">
+                    <i className="me-2">🖼️</i> Открыть галерею
+                  </span>
+                  <span className="text-success fw-bold">→</span>
                 </div>
               </div>
             </div>
@@ -128,16 +130,30 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* Secondary Cards */}
       <div className="row g-4">
         <div className="col-md-6">
           <Link href="/osdr" className="text-decoration-none">
-            <div className="card shadow-sm hover-lift h-100 fade-in" style={{ animationDelay: '0.3s' }}>
-              <div className="card-body">
-                <h5 className="card-title text-info">📊 NASA OSDR</h5>
-                <p className="card-text">Open Science Data Repository</p>
-                <p className="text-muted">База научных данных NASA с результатами исследований</p>
-                <div className="mt-3">
-                  <span className="badge bg-info">Данные →</span>
+            <div className="card hover-lift h-100 fade-in gradient-card" style={{ 
+              animationDelay: '0.3s',
+              background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(34, 211, 238, 0.1) 100%)'
+            }}>
+              <div className="card-body p-4">
+                <div className="d-flex align-items-center mb-3">
+                  <div className="me-3 pulse" style={{ fontSize: '3rem', animationDelay: '0.5s' }}>📊</div>
+                  <div>
+                    <h5 className="card-title text-info mb-1 fw-bold">NASA OSDR</h5>
+                    <p className="text-white-50 small mb-0">Open Science Data Repository</p>
+                  </div>
+                </div>
+                <p className="text-white-50 mb-4">
+                  База научных данных NASA с результатами космических исследований и экспериментов
+                </p>
+                <div className="d-flex justify-content-between align-items-center">
+                  <span className="badge bg-info px-3 py-2">
+                    <i className="me-2">🔬</i> Просмотреть данные
+                  </span>
+                  <span className="text-info fw-bold">→</span>
                 </div>
               </div>
             </div>
@@ -145,17 +161,38 @@ export default function DashboardPage() {
         </div>
 
         <div className="col-md-6">
-          <div className="card shadow-sm fade-in" style={{ animationDelay: '0.4s' }}>
-            <div className="card-body">
-              <h5 className="card-title">ℹ️ О проекте</h5>
-              <p className="card-text">
-                Space Dashboard объединяет данные о космосе из различных источников:
+          <div className="card h-100 fade-in gradient-card" style={{ 
+            animationDelay: '0.4s',
+            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(167, 139, 250, 0.1) 100%)'
+          }}>
+            <div className="card-body p-4">
+              <div className="d-flex align-items-center mb-3">
+                <div className="me-3" style={{ fontSize: '3rem' }}>ℹ️</div>
+                <div>
+                  <h5 className="card-title text-secondary mb-1 fw-bold">О проекте</h5>
+                  <p className="text-white-50 small mb-0">Space Dashboard</p>
+                </div>
+              </div>
+              <p className="text-white-50 mb-3">
+                Единая платформа для мониторинга космических данных из различных источников
               </p>
-              <ul className="list-unstyled">
-                <li>✅ Отслеживание МКС в реальном времени</li>
-                <li>✅ Изображения с телескопа JWST</li>
-                <li>✅ Астрономические события</li>
-                <li>✅ Научные данные NASA</li>
+              <ul className="list-unstyled mb-0">
+                <li className="mb-2 text-white-50">
+                  <span className="text-primary me-2">✓</span>
+                  Отслеживание МКС в реальном времени
+                </li>
+                <li className="mb-2 text-white-50">
+                  <span className="text-success me-2">✓</span>
+                  Изображения с телескопа JWST
+                </li>
+                <li className="mb-2 text-white-50">
+                  <span className="text-warning me-2">✓</span>
+                  Астрономические события и явления
+                </li>
+                <li className="mb-2 text-white-50">
+                  <span className="text-info me-2">✓</span>
+                  Научные данные NASA OSDR
+                </li>
               </ul>
             </div>
           </div>

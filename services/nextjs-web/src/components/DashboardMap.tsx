@@ -6,6 +6,7 @@ export default function DashboardMap({ issData }: { issData: any }) {
   const mapRef = useRef<any>(null)
   const markerRef = useRef<any>(null)
   const trailRef = useRef<any>(null)
+  const [trajectoryPoints, setTrajectoryPoints] = useState<[number, number][]>([])
   const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
@@ -40,9 +41,10 @@ export default function DashboardMap({ issData }: { issData: any }) {
         }).addTo(map)
 
         const trail = L.polyline([], { 
-          color: 'blue', 
+          color: '#3b82f6', 
           weight: 3,
-          opacity: 0.7 
+          opacity: 0.8,
+          smoothFactor: 1
         }).addTo(map)
 
         const marker = L.marker([lat || 0, lon || 0]).addTo(map)
@@ -52,38 +54,47 @@ export default function DashboardMap({ issData }: { issData: any }) {
         markerRef.current = marker
         trailRef.current = trail
 
-        // Хранилище для траектории
-        const trajectoryPoints: [number, number][] = []
-        const maxTrajectoryPoints = 100
+        const maxTrajectoryPoints = 50
 
         // Загрузка траектории
         const loadTrend = async () => {
           try {
-            const response = await fetch('/api/iss/trend?limit=240')
+            const response = await fetch('/api/iss/trend?limit=1')
             if (!response.ok) throw new Error('Failed to fetch trend')
             const data = await response.json()
             console.log('Map trend data received:', data)
             
             // Rust API возвращает одиночный объект движения
             if (data && data.movement) {
-              // Добавляем обе точки: from и to
-              const fromCoord: [number, number] = [data.from_lat, data.from_lon]
               const toCoord: [number, number] = [data.to_lat, data.to_lon]
               
-              // Добавляем конечную точку в траекторию
-              trajectoryPoints.push(toCoord)
+              // Обновляем траекторию через setState
+              setTrajectoryPoints(prev => {
+                const newPoints = [...prev, toCoord]
+                // Ограничиваем размер траектории
+                if (newPoints.length > maxTrajectoryPoints) {
+                  newPoints.shift()
+                }
+                console.log('Drawing trajectory with', newPoints.length, 'points')
+                
+                // Обновляем линию траектории
+                if (trailRef.current && newPoints.length > 0) {
+                  trailRef.current.setLatLngs(newPoints)
+                }
+                
+                return newPoints
+              })
               
-              // Ограничиваем размер траектории
-              if (trajectoryPoints.length > maxTrajectoryPoints) {
-                trajectoryPoints.shift()
+              // Обновляем маркер
+              if (markerRef.current) {
+                markerRef.current.setLatLng(toCoord)
+                markerRef.current.bindPopup(`🛰️ МКС<br/>Lat: ${toCoord[0].toFixed(4)}<br/>Lon: ${toCoord[1].toFixed(4)}`)
               }
-
-              console.log('Drawing trajectory with', trajectoryPoints.length, 'points')
               
-              // Обновляем траекторию и маркер
-              trail.setLatLngs(trajectoryPoints)
-              marker.setLatLng(toCoord)
-              map.setView(toCoord, 3)
+              // Центрируем карту на новой позиции
+              if (mapRef.current) {
+                mapRef.current.panTo(toCoord)
+              }
             } else {
               console.warn('No movement data in response')
             }
@@ -100,6 +111,8 @@ export default function DashboardMap({ issData }: { issData: any }) {
           if (mapRef.current) {
             mapRef.current.remove()
             mapRef.current = null
+            markerRef.current = null
+            trailRef.current = null
           }
         }
       } catch (error) {
@@ -108,7 +121,7 @@ export default function DashboardMap({ issData }: { issData: any }) {
     }
 
     initMap()
-  }, [isClient, issData])
+  }, [isClient])
 
   if (!isClient) {
     return (

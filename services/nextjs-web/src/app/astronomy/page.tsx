@@ -87,12 +87,28 @@ export default function AstronomyPage() {
   ]
 
   return (
-    <div className="container py-3">
-      <h2 className="mb-3 slide-in">Астрономические события</h2>
+    <div className="container py-5">
+      {/* Page Header */}
+      <div className="page-header slide-in">
+        <h2 className="display-4 mb-2">
+          <span className="float me-3" style={{ fontSize: '3rem' }}>🌙</span>
+          Астрономические события
+        </h2>
+        <p className="lead text-white-50">
+          Календарь небесных явлений и событий
+        </p>
+      </div>
 
-      <div className="card shadow-sm mb-3 fade-in">
-        <div className="card-body">
-          <h5 className="card-title mb-3">Параметры поиска</h5>
+      {/* Search Parameters */}
+      <div className="card hover-lift mb-4 fade-in">
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center mb-3">
+            <span className="me-3" style={{ fontSize: '2rem' }}>📍</span>
+            <div>
+              <h5 className="card-title mb-0">Параметры поиска</h5>
+              <p className="text-white-50 small mb-0">Укажите местоположение и период</p>
+            </div>
+          </div>
           <div className="row g-2">
             <div className="col-md-3">
               <label className="form-label small">Широта</label>
@@ -133,9 +149,19 @@ export default function AstronomyPage() {
         </div>
       </div>
 
-      <div className="card shadow-sm fade-in">
-        <div className="card-body">
-          <h5 className="card-title mb-3">Список событий</h5>
+      {/* Events Card */}
+      <div className="card hover-lift fade-in" style={{ animationDelay: '0.1s' }}>
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center justify-content-between mb-4">
+            <div className="d-flex align-items-center">
+              <span className="me-3" style={{ fontSize: '2rem' }}>⭐</span>
+              <div>
+                <h5 className="card-title mb-0">События</h5>
+                <p className="text-white-50 small mb-0">Найдено событий</p>
+              </div>
+            </div>
+            <span className="badge bg-warning text-dark px-3 py-2">{filteredEvents.length} событий</span>
+          </div>
           
           <TableFilter 
             columns={columns}

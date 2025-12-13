@@ -17,13 +17,14 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body>
-        <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm fade-in">
-          <div className="container-fluid">
-            <Link href="/" className="navbar-brand fw-bold">
-              🚀 Space Dashboard
+        <nav className="navbar navbar-expand-lg navbar-dark sticky-top">
+          <div className="container-fluid px-4">
+            <Link href="/dashboard" className="navbar-brand">
+              <span style={{ fontSize: '1.5rem' }}>🚀</span>
+              <span className="ms-2">Space Dashboard</span>
             </Link>
             <button 
-              className="navbar-toggler" 
+              className="navbar-toggler border-0" 
               type="button" 
               data-bs-toggle="collapse" 
               data-bs-target="#navbarNav"
@@ -31,17 +32,37 @@ export default function RootLayout({
               <span className="navbar-toggler-icon"></span>
             </button>
             <div className="collapse navbar-collapse" id="navbarNav">
-              <div className="navbar-nav ms-auto">
-                <Link href="/dashboard" className="nav-link">Главная</Link>
-                <Link href="/iss" className="nav-link">МКС</Link>
-                <Link href="/jwst" className="nav-link">JWST</Link>
-                <Link href="/astronomy" className="nav-link">Астрономия</Link>
-                <Link href="/osdr" className="nav-link">OSDR</Link>
+              <div className="navbar-nav ms-auto gap-2">
+                <Link href="/dashboard" className="nav-link px-3">
+                  <span className="me-1">🏠</span> Главная
+                </Link>
+                <Link href="/iss" className="nav-link px-3">
+                  <span className="me-1">🛰️</span> МКС
+                </Link>
+                <Link href="/jwst" className="nav-link px-3">
+                  <span className="me-1">🔭</span> JWST
+                </Link>
+                <Link href="/osdr" className="nav-link px-3">
+                  <span className="me-1">📊</span> OSDR
+                </Link>
               </div>
             </div>
           </div>
         </nav>
-        <main>{children}</main>
+        <main className="min-vh-100">{children}</main>
+        <footer className="py-4 mt-5" style={{
+          background: 'rgba(15, 23, 42, 0.9)',
+          borderTop: '1px solid rgba(139, 92, 246, 0.2)'
+        }}>
+          <div className="container text-center">
+            <p className="text-white-50 mb-0">
+              <span className="me-2">🚀</span>
+              Space Dashboard © 2024
+              <span className="mx-2">·</span>
+              Исследуйте космос в режиме реального времени
+            </p>
+          </div>
+        </footer>
         <BootstrapClient />
       </body>
     </html>

@@ -93,53 +93,92 @@ export default function ISSPage() {
   ]
 
   return (
-    <div className="container py-3">
-      <h2 className="mb-3 slide-in">МКС - Международная космическая станция</h2>
+    <div className="container py-5">
+      {/* Page Header */}
+      <div className="page-header slide-in">
+        <h2 className="display-4 mb-2">
+          <span className="float me-3" style={{ fontSize: '3rem' }}>🛰️</span>
+          Международная космическая станция
+        </h2>
+        <p className="lead text-white-50">
+          Отслеживание МКС в режиме реального времени
+        </p>
+      </div>
 
+      {/* Stats Cards */}
       {issData && (
-        <div className="row mb-3 g-2">
+        <div className="row mb-4 g-4">
           <div className="col-md-6">
-            <div className="card shadow-sm hover-lift">
-              <div className="card-body">
-                <h5 className="card-title">Скорость</h5>
-                <p className="display-6 text-primary">
-                  {issData.payload?.velocity?.toFixed(2) || '—'} км/ч
-                </p>
+            <div className="card hover-lift gradient-card fade-in">
+              <div className="card-body p-4 text-center">
+                <div className="mb-2">
+                  <span style={{ fontSize: '2.5rem' }}>⚡</span>
+                </div>
+                <h5 className="card-title text-primary mb-3">Скорость</h5>
+                <div className="stat-number display-3">
+                  {issData.payload?.velocity?.toFixed(0) || '—'}
+                </div>
+                <p className="text-white-50 mt-2 mb-0">километров в час</p>
               </div>
             </div>
           </div>
           <div className="col-md-6">
-            <div className="card shadow-sm hover-lift">
-              <div className="card-body">
-                <h5 className="card-title">Высота</h5>
-                <p className="display-6 text-success">
-                  {issData.payload?.altitude?.toFixed(2) || '—'} км
-                </p>
+            <div className="card hover-lift gradient-card fade-in" style={{ animationDelay: '0.1s' }}>
+              <div className="card-body p-4 text-center">
+                <div className="mb-2">
+                  <span style={{ fontSize: '2.5rem' }}>📏</span>
+                </div>
+                <h5 className="card-title text-success mb-3">Высота орбиты</h5>
+                <div className="stat-number display-3">
+                  {issData.payload?.altitude?.toFixed(0) || '—'}
+                </div>
+                <p className="text-white-50 mt-2 mb-0">километров</p>
               </div>
             </div>
           </div>
         </div>
       )}
 
-      <div className="card shadow-sm mb-3 fade-in">
-        <div className="card-body">
-          <h5 className="card-title">Карта положения МКС</h5>
+      {/* Map Card */}
+      <div className="card hover-lift mb-4 fade-in" style={{ animationDelay: '0.2s' }}>
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center mb-3">
+            <span className="me-3" style={{ fontSize: '2rem' }}>🗺️</span>
+            <div>
+              <h5 className="card-title mb-0">Карта положения МКС</h5>
+              <p className="text-white-50 small mb-0">Текущее местоположение и траектория</p>
+            </div>
+          </div>
           <DashboardMap issData={issData} />
         </div>
       </div>
 
-      <div className="card shadow-sm mb-3 fade-in">
-        <div className="card-body">
-          <h5 className="card-title">Графики</h5>
+      {/* Charts Card */}
+      <div className="card hover-lift mb-4 fade-in" style={{ animationDelay: '0.3s' }}>
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center mb-3">
+            <span className="me-3" style={{ fontSize: '2rem' }}>📊</span>
+            <div>
+              <h5 className="card-title mb-0">Графики телеметрии</h5>
+              <p className="text-white-50 small mb-0">Динамика скорости и высоты</p>
+            </div>
+          </div>
           <div className="row">
             <DashboardCharts />
           </div>
         </div>
       </div>
 
-      <div className="card shadow-sm fade-in">
-        <div className="card-body">
-          <h5 className="card-title mb-3">История траектории</h5>
+      {/* History Table Card */}
+      <div className="card hover-lift fade-in" style={{ animationDelay: '0.4s' }}>
+        <div className="card-body p-4">
+          <div className="d-flex align-items-center mb-4">
+            <span className="me-3" style={{ fontSize: '2rem' }}>📜</span>
+            <div>
+              <h5 className="card-title mb-0">История траектории</h5>
+              <p className="text-white-50 small mb-0">Записи перемещений МКС</p>
+            </div>
+          </div>
           
           <TableFilter 
             columns={columns}
