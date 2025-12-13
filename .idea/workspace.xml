@@ -4,7 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ff17148a-4eef-490f-8a68-238d938d8c66" name="Changes" comment="Добавил Next.JS содержащий все те же функции, что и php laravel" />
+    <list default="true" id="ff17148a-4eef-490f-8a68-238d938d8c66" name="Changes" comment="Разделил функции на отдельные страницы">
+      <change beforePath="$PROJECT_DIR$/services/nextjs-web/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/services/nextjs-web/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/nextjs-web/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/services/nextjs-web/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/nextjs-web/src/components/DashboardMap.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/services/nextjs-web/src/components/DashboardMap.tsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -71,7 +75,7 @@
       <updated>1765559575476</updated>
       <workItem from="1765559576182" duration="2928000" />
       <workItem from="1765579701969" duration="5896000" />
-      <workItem from="1765658082020" duration="2441000" />
+      <workItem from="1765658082020" duration="3081000" />
     </task>
     <task id="LOCAL-00001" summary="Склонировал репозиторий задачи с GitVerse">
       <option name="closed" value="true" />
@@ -97,7 +101,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765662325880</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Разделил функции на отдельные страницы">
+      <option name="closed" value="true" />
+      <created>1765666136643</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1765666136643</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -107,6 +119,7 @@
     <MESSAGE value="Склонировал репозиторий задачи с GitVerse" />
     <MESSAGE value="Исправил Pascal, теперь он запускается и исправно работает" />
     <MESSAGE value="Добавил Next.JS содержащий все те же функции, что и php laravel" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавил Next.JS содержащий все те же функции, что и php laravel" />
+    <MESSAGE value="Разделил функции на отдельные страницы" />
+    <option name="LAST_COMMIT_MESSAGE" value="Разделил функции на отдельные страницы" />
   </component>
 </project>
