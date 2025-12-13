@@ -3,7 +3,7 @@ program LegacyCSV;
 {$mode objfpc}{$H+}
 
 uses
-  SysUtils, DateUtils, Process;
+  SysUtils, DateUtils, Unix;
 
 function GetEnvDef(const name, def: string): string;
 var v: string;
@@ -28,7 +28,6 @@ begin
   fn := 'telemetry_' + ts + '.csv';
   fullpath := IncludeTrailingPathDelimiter(outDir) + fn;
 
-  // write CSV
   AssignFile(f, fullpath);
   Rewrite(f);
   Writeln(f, 'recorded_at,voltage,temp,source_file');
@@ -38,20 +37,15 @@ begin
              fn);
   CloseFile(f);
 
-  // COPY into Postgres
   pghost := GetEnvDef('PGHOST', 'db');
   pgport := GetEnvDef('PGPORT', '5432');
   pguser := GetEnvDef('PGUSER', 'monouser');
   pgpass := GetEnvDef('PGPASSWORD', 'monopass');
   pgdb   := GetEnvDef('PGDATABASE', 'monolith');
 
-  // Use psql with COPY FROM PROGRAM for simplicity
-  // Here we call psql reading from file
-  copyCmd := 'psql "host=' + pghost + ' port=' + pgport + ' user=' + pguser + ' dbname=' + pgdb + '" ' +
+  copyCmd := 'PGPASSWORD=' + pgpass + ' psql "host=' + pghost + ' port=' + pgport + ' user=' + pguser + ' dbname=' + pgdb + '" ' +
              '-c "\copy telemetry_legacy(recorded_at, voltage, temp, source_file) FROM ''' + fullpath + ''' WITH (FORMAT csv, HEADER true)"';
-  // Mask password via env
-  SetEnvironmentVariable('PGPASSWORD', pgpass);
-  // Execute
+
   fpSystem(copyCmd);
 end;
 
