@@ -161,41 +161,31 @@ export default function DashboardPage() {
         </div>
 
         <div className="col-md-6">
-          <div className="card h-100 fade-in gradient-card" style={{ 
-            animationDelay: '0.4s',
-            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(167, 139, 250, 0.1) 100%)'
-          }}>
-            <div className="card-body p-4">
-              <div className="d-flex align-items-center mb-3">
-                <div className="me-3" style={{ fontSize: '3rem' }}>ℹ️</div>
-                <div>
-                  <h5 className="card-title text-secondary mb-1 fw-bold">О проекте</h5>
-                  <p className="text-white-50 small mb-0">Space Dashboard</p>
+          <Link href="/pascal" className="text-decoration-none">
+            <div className="card hover-lift h-100 fade-in gradient-card" style={{ 
+              animationDelay: '0.4s',
+              background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(167, 139, 250, 0.1) 100%)'
+            }}>
+              <div className="card-body p-4">
+                <div className="d-flex align-items-center mb-3">
+                  <div className="me-3 pulse" style={{ fontSize: '3rem', animationDelay: '0.6s' }}>📜</div>
+                  <div>
+                    <h5 className="card-title text-secondary mb-1 fw-bold">Legacy Pascal</h5>
+                    <p className="text-white-50 small mb-0">Унаследованные CSV данные</p>
+                  </div>
+                </div>
+                <p className="text-white-50 mb-4">
+                  Интерактивная таблица с данными телеметрии из Pascal-сервиса с поддержкой фильтрации и экспорта
+                </p>
+                <div className="d-flex justify-content-between align-items-center">
+                  <span className="badge bg-secondary px-3 py-2">
+                    <i className="me-2">📊</i> Открыть таблицу
+                  </span>
+                  <span className="text-secondary fw-bold">→</span>
                 </div>
               </div>
-              <p className="text-white-50 mb-3">
-                Единая платформа для мониторинга космических данных из различных источников
-              </p>
-              <ul className="list-unstyled mb-0">
-                <li className="mb-2 text-white-50">
-                  <span className="text-primary me-2">✓</span>
-                  Отслеживание МКС в реальном времени
-                </li>
-                <li className="mb-2 text-white-50">
-                  <span className="text-success me-2">✓</span>
-                  Изображения с телескопа JWST
-                </li>
-                <li className="mb-2 text-white-50">
-                  <span className="text-warning me-2">✓</span>
-                  Астрономические события и явления
-                </li>
-                <li className="mb-2 text-white-50">
-                  <span className="text-info me-2">✓</span>
-                  Научные данные NASA OSDR
-                </li>
-              </ul>
             </div>
-          </div>
+          </Link>
         </div>
       </div>
     </div>

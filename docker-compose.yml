@@ -78,11 +78,16 @@ services:
       DB_DATABASE: monolith
       DB_USERNAME: monouser
       DB_PASSWORD: monopass
+      CSV_DIR: /data/csv
     depends_on:
       db:
         condition: service_healthy
       rust_iss:
         condition: service_started
+      pascal_legacy:
+        condition: service_started
+    volumes:
+      - csvdata:/data/csv:ro
     networks:
       - backend
     ports:

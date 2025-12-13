@@ -45,6 +45,9 @@ export default function RootLayout({
                 <Link href="/osdr" className="nav-link px-3">
                   <span className="me-1">📊</span> OSDR
                 </Link>
+                <Link href="/pascal" className="nav-link px-3">
+                  <span className="me-1">📜</span> Pascal
+                </Link>
               </div>
             </div>
           </div>
