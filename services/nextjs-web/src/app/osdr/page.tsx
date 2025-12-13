@@ -12,9 +12,10 @@ export default function OsdrPage() {
 
   const loadOsdrData = async () => {
     try {
-      const rustBase = process.env.NEXT_PUBLIC_RUST_BASE || 'http://localhost:8081'
-      const response = await fetch(`${rustBase}/osdr/list?limit=20`)
+      const response = await fetch('/api/osdr/list?limit=20')
       const data = await response.json()
+      
+      console.log('OSDR data received:', data)
       
       // Flatten OSDR data
       const flattened = flattenOsdr(data.items || [])

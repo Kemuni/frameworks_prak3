@@ -32,6 +32,7 @@ export async function fetchAstroEvents(
         'Authorization': `Basic ${auth}`,
         'Content-Type': 'application/json',
         'User-Agent': 'monolith-iss/1.0',
+        'Date': new Date().toUTCString(),
       },
       next: { revalidate: 3600 },
     })
